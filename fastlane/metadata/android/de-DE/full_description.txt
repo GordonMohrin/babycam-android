@@ -1,0 +1,38 @@
+Babycam Local macht aus zwei Android-Handys ein Video-Babyphone. Ein Handy bleibt neben deinem Baby (das Baby-Gerät), das andere bleibt bei dir (das Eltern-Gerät): Es zeigt das Bild und spielt den Ton über den Lautsprecher – auch bei ausgeschaltetem Bildschirm.
+
+Ohne Werbung, ohne Konto, für immer kostenlos. Sie funktioniert nur in deinem eigenen WLAN – heute und in Zukunft. Bald Open Source: Der Quellcode wird vor der öffentlichen Version veröffentlicht.
+
+SO FUNKTIONIERT ES
+• Beide Handys müssen im selben WLAN sein. Sie reden direkt miteinander – kein Konto, keine Cloud, keine Server dazwischen, keine Analyse.
+• Das Eltern-Gerät findet Baby-Geräte im WLAN von selbst, oder du tippst die Adresse ein, die das Baby-Gerät anzeigt.
+• Bis zu vier Eltern-Geräte können gleichzeitig bei einem Baby-Gerät zuschauen.
+• Ein altes Handy aus der Schublade reicht als Baby-Gerät (ab Android 7).
+
+EHRLICHE ANZEIGE UND ALARM
+• „Ton kommt an“ mit Live-Pegel steht nur da, solange wirklich Ton ankommt und auf diesem Handy hörbar ist.
+• Fehlt der Ton 3 Sekunden, siehst du eine Warnung, nach 5 Sekunden wird die Verbindung neu aufgebaut, und nach 10 Sekunden ohne Ton gibt das Eltern-Gerät lauten Alarm mit Vibration – auch wenn die Medienlautstärke heruntergedreht ist.
+• Alarm gibt es auch, wenn das Mikrofon des Baby-Geräts nicht mehr aufnimmt (zum Beispiel bei einem Anruf auf diesem Handy) und wenn deine eigene Medienlautstärke auf 0 bleibt.
+• Ein altes Bild sieht nie live aus: „Bild ist X s alt“ mit rotem Rahmen.
+• Stoppen am Baby-Gerät fragt erst nach und sagt es dann den Eltern-Geräten – ein geplantes Ende löst keinen Alarm aus.
+
+TON-NOTKANAL
+Hängt der normale Tonweg, obwohl sich die Handys noch erreichen, schickt das Baby-Gerät den Ton über einen einfachen Ersatzweg (Telefonqualität). Das Eltern-Gerät zeigt das deutlich an und repariert die normale Verbindung weiter.
+
+FÜR DIE NACHT
+• Bewegungsalarm: ein Glockenton und ein Hinweis, wenn sich im Bild oder in einem gewählten Bereich etwas bewegt – für Kinder, die leise aus dem Bett klettern. Lichtwechsel zählen nicht.
+• Rückblick: in 10-Sekunden-Schritten zurück, bis zu den letzten 60 Sekunden Bild. Gepuffert wird nur das Bild, nur im Arbeitsspeicher, nie gespeichert. Ton und Alarm bleiben live.
+• Helligkeit für dunkle Zimmer: Ein Regler am Eltern-Gerät erhöht die Belichtung der Baby-Kamera, schaltet einen Schwachlicht-Modus ein und hellt danach das Bild auf deinem Bildschirm auf. Die Taschenlampe wird nie benutzt.
+• Nur-Ton-Modus: kein Bild, spart Akku und WLAN.
+• Kamera wechseln, zum Beispiel zur Weitwinkel-Kamera – am Baby-Gerät oder vom Eltern-Gerät aus.
+• Die Vorschau zum Einrichten am Baby-Gerät zeigt genau das gesendete Bild, damit du das Handy gut hinstellen kannst.
+• Akku, Ladezustand und Temperatur des Baby-Geräts siehst du am Eltern-Gerät, mit Warnung bei schwachem Akku oder wenn das Handy heiß wird.
+• Das Baby-Gerät zeigt, wie viele Eltern-Geräte verbunden sind, und kann leise piepen, wenn länger niemand zuhört.
+• Ein Diagnose-Protokoll (Verbindungsereignisse, nie Bild oder Ton) bleibt auf dem Handy, bis du es selbst teilst.
+
+BETA – BITTE LESEN
+Das ist eine frühe Testversion. Es gibt noch keine Kopplung: Jeder im selben WLAN kann sich mit einem Baby-Gerät verbinden, zuschauen und zuhören. Nutze die App nur in deinem eigenen, vertrauenswürdigen WLAN zu Hause – nicht im Hotel, im Büro oder in öffentlichen Netzen. Kopplung per QR-Code und durchgehend verschlüsselte Verbindungen kommen in einer späteren Version.
+
+WICHTIG
+Babycam Local ist kein Medizinprodukt. Es überwacht weder Atmung noch Vitalwerte und ersetzt nicht die Aufsicht durch Erwachsene. WLAN und Handys können ausfallen; die App warnt dich, wenn sie das bemerkt – schau trotzdem regelmäßig nach deinem Baby.
+
+Deutsch und Englisch. Feedback ist sehr willkommen: gordon.mohrin@gmail.com

@@ -1,0 +1,1 @@
+First beta for testers. Baby unit and parent unit on the same Wi-Fi: live picture and sound, honest status, loud alarm when the sound is lost, emergency audio channel, 60 s look-back, brightness for dark rooms, camera switch, setup preview, baby battery and temperature. No pairing yet: use it only on your own home Wi-Fi. Feedback welcome: gordon.mohrin@gmail.com

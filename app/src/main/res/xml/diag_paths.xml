@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the shared diagnostics text file (cache/share/) is exposed, read-only, per share intent. -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

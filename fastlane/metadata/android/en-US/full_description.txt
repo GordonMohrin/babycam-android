@@ -1,0 +1,38 @@
+Babycam Local turns two Android phones into a video baby monitor. One phone stays next to your baby (the baby unit), the other one stays with you (the parent unit) and shows the picture and plays the sound through its loudspeaker – also with the screen off.
+
+No ads, no accounts, forever free. It works only on your own Wi-Fi – today and in the future. Open source soon: the source code will be published before the public release.
+
+HOW IT WORKS
+• Both phones must be on the same Wi-Fi. They talk to each other directly – no account, no cloud, no servers in between, no analytics.
+• The parent unit finds baby units on the Wi-Fi by itself, or you type in the address shown on the baby unit.
+• Up to four parent units can watch one baby unit at the same time.
+• An old phone from the drawer is fine as a baby unit (Android 7 or newer).
+
+HONEST STATUS AND ALARM
+• "Sound arriving" with a live level meter is only shown while sound really arrives and can be heard on this phone.
+• If the sound stops for 3 seconds you see a warning, after 5 seconds the connection is rebuilt, and after 10 seconds without sound the parent unit sounds a loud alarm with vibration – also when the media volume is turned down.
+• The alarm also sounds when the baby unit's microphone stops working (for example during a phone call on that phone) and when your own media volume stays at 0.
+• An old picture never looks live: "Picture is X s old" with a red frame.
+• Stopping the baby unit asks first and then tells the parent units, so a planned stop does not end in an alarm.
+
+EMERGENCY AUDIO
+If the normal audio stream gets stuck while the phones can still reach each other, the baby unit sends its sound over a simple backup channel (telephone quality). The parent unit says so clearly and keeps repairing the normal connection.
+
+FOR THE NIGHT
+• Motion alert: a chime and a note when something moves in the picture or in an area you choose – for a toddler who climbs out of bed quietly. Light changes are ignored.
+• Look-back: jump back 10 seconds at a time, up to the last 60 seconds of the picture. Only the picture is kept, only in memory, never saved. The sound and the alarm stay live.
+• Brightness for dark rooms: one slider on the parent unit raises the baby camera's exposure, switches on a low-light mode and then brightens the picture on your screen. The flashlight is never used.
+• Audio-only mode: no picture, saves battery and Wi-Fi.
+• Switch camera, for example to the wide-angle camera, on the baby unit or from the parent unit.
+• Setup preview on the baby unit shows exactly the picture that is sent, so you can place the phone well.
+• Battery, charging and temperature of the baby unit are shown on the parent unit, with a warning when the battery is low or the phone gets hot.
+• The baby unit shows how many parent units are connected and can beep quietly when nobody has been listening for a while.
+• A diagnostics log (connection events, never picture or sound) stays on the phone until you share it yourself.
+
+BETA – PLEASE READ
+This is an early test version. There is no pairing yet: anyone on the same Wi-Fi can connect to a baby unit and watch and listen. Use it only on your own, trusted home Wi-Fi – not in hotels, offices or public networks. Pairing with a QR code and fully encrypted connections come in a later version.
+
+IMPORTANT
+Babycam Local is not a medical device. It does not monitor breathing or vital signs and does not replace adult supervision. Wi-Fi and phones can fail; the app warns you when it notices this, but please check on your baby regularly.
+
+English and German. Feedback is very welcome: gordon.mohrin@gmail.com
