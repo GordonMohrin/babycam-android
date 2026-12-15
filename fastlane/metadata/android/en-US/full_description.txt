@@ -5,6 +5,7 @@ No ads, no accounts, forever free. It works only on your own Wi-Fi – today and
 HOW IT WORKS
 • Both phones must be on the same Wi-Fi. They talk to each other directly – no account, no cloud, no servers in between, no analytics.
 • The parent unit finds baby units on the Wi-Fi by itself, or you type in the address shown on the baby unit.
+• Pair once with a 4-letter code. After that the baby unit can stay plugged in next to the bed and the parent unit starts and stops watching (standby) – no need to touch the baby unit again.
 • Up to four parent units can watch one baby unit at the same time.
 • An old phone from the drawer is fine as a baby unit (Android 7 or newer).
 
@@ -30,7 +31,7 @@ FOR THE NIGHT
 • A diagnostics log (connection events, never picture or sound) stays on the phone until you share it yourself.
 
 BETA – PLEASE READ
-This is an early test version. There is no pairing yet: anyone on the same Wi-Fi can connect to a baby unit and watch and listen. Use it only on your own, trusted home Wi-Fi – not in hotels, offices or public networks. Pairing with a QR code and fully encrypted connections come in a later version.
+This is an early test version. A parent unit gets picture and sound only after you pair it once with the 4-letter code shown on the baby unit; the baby unit can remove pairings at any time. Picture and sound are encrypted; only the simple emergency audio backup is not. Please still use the app only on your own home Wi-Fi – not in hotels, offices or public networks. Both phones need this version: older versions can no longer connect.
 
 IMPORTANT
 Babycam Local is not a medical device. It does not monitor breathing or vital signs and does not replace adult supervision. Wi-Fi and phones can fail; the app warns you when it notices this, but please check on your baby regularly.
