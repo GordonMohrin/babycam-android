@@ -1,0 +1,1 @@
+Erste Beta für Tester. Baby-Gerät und Eltern-Gerät im selben WLAN: Live-Bild und Ton, ehrliche Anzeige, lauter Alarm, wenn der Ton fehlt, Ton-Notkanal, 60 s Rückblick, Helligkeit für dunkle Zimmer, Kamera wechseln, Vorschau zum Einrichten, Akku und Temperatur des Baby-Geräts. Noch keine Kopplung: nur im eigenen WLAN zu Hause nutzen. Feedback gern an gordon.mohrin@gmail.com

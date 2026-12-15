@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy – Babycam Local (Android app) · Datenschutzerklärung</title>
+<!-- Published at https://mohrin.de/babyphone/privacy.html (linked from the app: ui/PrivacyLink.kt) -->
+<style>
+  :root { --bg:#f0f2f8; --card:#fff; --text:#1a1d2e; --muted:#5c657d; --accent:#4a6cf7; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1117; --card:#1a1d27; --text:#e8eaf0; --muted:#9ca3af; --accent:#6c8efb; --warn:#f59e0b; } }
+  body { margin:0; padding:1.5rem 1rem 3rem; background:var(--bg); color:var(--text);
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:720px; margin:0 auto; }
+  nav { text-align:center; margin-bottom:1rem; } nav a { margin:0 .5rem; }
+  section { background:var(--card); border-radius:16px; padding:1.25rem 1.5rem; margin-bottom:1.25rem; }
+  h1 { font-size:1.5rem; margin:.2rem 0 1rem; } h2 { font-size:1.1rem; margin:1.2rem 0 .3rem; }
+  p, li { color:var(--muted); } strong { color:var(--text); } a { color:var(--accent); }
+  .lang { font-size:.8rem; font-weight:700; letter-spacing:.1em; color:var(--accent); }
+  .warn { border-left:4px solid var(--warn); padding-left:.8rem; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#en">English</a> · <a href="#de">Deutsch</a></nav>
+
+<section lang="en" id="en">
+  <div class="lang">ENGLISH</div>
+  <h1>Privacy Policy – Babycam Local (Android app)</h1>
+  <p>Last updated: November 29, 2026 · applies to the beta versions (0.x) of the app <code>de.mohrin.babyphone</code></p>
+
+  <h2>Controller</h2>
+  <p>Gordon Mohrin<br>Email: <a href="mailto:gordon.mohrin@gmail.com">gordon.mohrin@gmail.com</a></p>
+
+  <h2>In short</h2>
+  <p><strong>Picture and sound go only from your baby unit to your parent units on your own Wi-Fi – never to us
+    and never to anyone else on the internet.</strong> The app has no servers, no account, no advertising, no
+    analytics or tracking and no third-party services. We, the developer, never receive any data from the app.</p>
+
+  <h2 class="warn">Important: this beta has no pairing yet</h2>
+  <p class="warn">In this test version <strong>any device on the same network can connect to a baby unit and
+    receive its picture and sound</strong> – there is no pairing, no password and no check of who connects.
+    The baby unit shows how many parent units are connected. Use the app only on your own, trusted home Wi-Fi,
+    never on hotel, office or public networks. Pairing with a QR code and fully encrypted, authenticated
+    connections are planned for a later version; this policy will be updated then.</p>
+
+  <h2>What is sent between your phones</h2>
+  <p>The phone next to the baby (<em>baby unit</em>) and the phones with you (<em>parent units</em>, up to four)
+    connect directly to each other in your local network. Nothing passes through a server.</p>
+  <ul>
+    <li><strong>Live picture and sound</strong> from the baby unit to the connected parent units (WebRTC). This stream
+      is encrypted in transit (DTLS-SRTP), but in this beta the other side is not verified.</li>
+    <li><strong>Emergency sound channel:</strong> if the normal stream gets stuck, the baby unit sends its microphone
+      sound in telephone quality over the connection that the phones use for control messages. <strong>This
+      channel is not encrypted</strong> in this beta.</li>
+    <li><strong>Control and status messages</strong> (not encrypted in this beta): the phone model name of each phone
+      (for example "Pixel 7a"), the baby unit's battery level, charging state and battery temperature, whether its
+      microphone and camera work, the list of its cameras and the one in use, the brightness setting, the number
+      of connected parent units, audio-only mode, connection checks (heartbeats) and the technical connection data
+      that WebRTC needs (local IP addresses and ports).</li>
+    <li><strong>Visible on the Wi-Fi:</strong> while it runs, the baby unit announces itself in the local network as
+      "Babyphone" followed by its phone model, so parent units can find it.</li>
+  </ul>
+  <p>The app uses the internet permission only for these connections inside your local network. It does not use
+    any STUN/TURN or other internet servers. The only internet access is when you tap the "Privacy policy" link,
+    which opens this page in your browser.</p>
+
+  <h2>What is stored on your phones</h2>
+  <ul>
+    <li><strong>Settings</strong> (only in the app's private storage): the last role (baby or parent unit), the last
+      address you entered, the baby unit the parent unit is connected to (address, port and name, so it can
+      reconnect after Android stopped it), audio-only mode, brightness, the chosen camera, the "nobody is
+      listening" beep settings and a timestamp the app uses to check that the parent unit is still running.</li>
+    <li><strong>Diagnostics log</strong> (only in the app's private storage, at most about 1 MB, older entries are
+      overwritten): connection events with the local IP addresses and model names of connected phones, status
+      values such as battery and temperature, warnings, alarms, camera and microphone events, with timestamps.
+      <strong>It never contains picture or sound.</strong> It leaves the phone only if you tap "Share log": Android's
+      share menu then sends one text file to the app or person you choose.</li>
+    <li><strong>Look-back:</strong> the parent unit keeps the last 60 seconds of the received picture so you can look
+      back. This buffer exists <strong>only in memory</strong>, is never written to storage and is deleted when the
+      parent unit stops. Sound is never buffered. The app has no recording feature and saves no photos or videos.</li>
+  </ul>
+  <p>The app excludes its data from Android backups and device-to-device transfers. Uninstalling the app deletes
+    all of it.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Camera</strong> and <strong>microphone</strong> – only on the baby unit, to send picture and sound to
+      your parent units.</li>
+    <li><strong>Notifications</strong> – for the ongoing notification while a unit runs, warnings and the
+      connection-loss alarm.</li>
+    <li><strong>Foreground service (camera, microphone, media playback)</strong> – so the baby unit keeps sending and
+      the parent unit keeps playing while the screen is off or another app is open.</li>
+    <li><strong>Network access, network and Wi-Fi state, Wi-Fi multicast</strong> – to connect the phones in your local
+      network, to find baby units on the Wi-Fi and to show clear errors such as "not on Wi-Fi".</li>
+    <li><strong>Keep device awake</strong> – so the connection does not stop when the screen turns off.</li>
+    <li><strong>Change audio settings</strong> – for the audio routing of the live sound (loudspeaker) and to make the
+      alarm audible.</li>
+    <li><strong>Vibration</strong> – for the alarm on the parent unit.</li>
+  </ul>
+  <p>The app does not access your contacts, location, photos, files or accounts.</p>
+
+  <h2>Third parties</h2>
+  <p>There are none. The app contains no advertising, analytics, crash reporting or tracking libraries. It uses the
+    open-source WebRTC library for the connection between your phones; it runs on your phones only.</p>
+  <p>When you download the app, Google processes data according to its own privacy policy
+    (<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>). We only receive aggregated,
+    non-personal statistics from Google Play (for example the number of installs) and, if you send it, your
+    feedback as a tester.</p>
+
+  <h2>Children</h2>
+  <p>The app is meant for parents and other adults. It transmits the picture and sound of the room where the baby
+    unit stands to your own parent units only; we never receive them.</p>
+
+  <h2>Your rights</h2>
+  <p>Since we do not receive or store any personal data about you, there is no data we could provide, correct or
+    delete – everything stays on your phones, and you can delete it by uninstalling the app. If you have questions,
+    contact us at the email address above. You have the right to lodge a complaint with a data protection
+    supervisory authority.</p>
+
+  <h2>Note</h2>
+  <p>Babycam Local is not a medical device. It does not monitor breathing or vital signs and does not replace adult
+    supervision.</p>
+</section>
+
+<section lang="de" id="de">
+  <div class="lang">DEUTSCH</div>
+  <h1>Datenschutzerklärung – Babycam Local (Android-App)</h1>
+  <p>Stand: 29. November 2026 · gilt für die Beta-Versionen (0.x) der App <code>de.mohrin.babyphone</code></p>
+
+  <h2>Verantwortlicher</h2>
+  <p>Gordon Mohrin<br>E-Mail: <a href="mailto:gordon.mohrin@gmail.com">gordon.mohrin@gmail.com</a></p>
+
+  <h2>Kurz gesagt</h2>
+  <p><strong>Bild und Ton gehen nur von deinem Baby-Gerät zu deinen Eltern-Geräten in deinem eigenen WLAN – nie zu
+    uns und nie zu sonst jemandem im Internet.</strong> Die App hat keine Server, kein Konto, keine Werbung, keine
+    Analyse oder Tracking und keine Dienste Dritter. Wir als Entwickler erhalten aus der App keinerlei Daten.</p>
+
+  <h2 class="warn">Wichtig: Diese Beta hat noch keine Kopplung</h2>
+  <p class="warn">In dieser Testversion <strong>kann sich jedes Gerät im selben Netzwerk mit einem Baby-Gerät
+    verbinden und dessen Bild und Ton empfangen</strong> – es gibt keine Kopplung, kein Passwort und keine Prüfung,
+    wer sich verbindet. Das Baby-Gerät zeigt an, wie viele Eltern-Geräte verbunden sind. Nutze die App nur in deinem
+    eigenen, vertrauenswürdigen WLAN zu Hause, nie in Hotel-, Büro- oder öffentlichen Netzen. Kopplung per QR-Code
+    und durchgehend verschlüsselte, geprüfte Verbindungen sind für eine spätere Version geplant; diese Erklärung
+    wird dann angepasst.</p>
+
+  <h2>Was zwischen deinen Handys übertragen wird</h2>
+  <p>Das Handy neben dem Baby (<em>Baby-Gerät</em>) und die Handys bei dir (<em>Eltern-Geräte</em>, bis zu vier)
+    verbinden sich direkt in deinem lokalen Netzwerk. Nichts läuft über einen Server.</p>
+  <ul>
+    <li><strong>Live-Bild und -Ton</strong> vom Baby-Gerät zu den verbundenen Eltern-Geräten (WebRTC). Dieser Strom ist
+      bei der Übertragung verschlüsselt (DTLS-SRTP), in dieser Beta wird die Gegenstelle aber nicht geprüft.</li>
+    <li><strong>Ton-Notkanal:</strong> Hängt der normale Strom, schickt das Baby-Gerät den Mikrofon-Ton in
+      Telefonqualität über die Verbindung, die die Handys für Steuernachrichten nutzen. <strong>Dieser Kanal ist in
+      dieser Beta nicht verschlüsselt.</strong></li>
+    <li><strong>Steuer- und Statusnachrichten</strong> (in dieser Beta nicht verschlüsselt): der Modellname jedes Handys
+      (z. B. „Pixel 7a“), Akkustand, Ladezustand und Akkutemperatur des Baby-Geräts, ob Mikrofon und Kamera
+      funktionieren, die Liste seiner Kameras und die benutzte, die Helligkeitseinstellung, die Zahl der verbundenen
+      Eltern-Geräte, der Nur-Ton-Modus, Verbindungsprüfungen (Herzschlag) und die technischen Verbindungsdaten, die
+      WebRTC braucht (lokale IP-Adressen und Ports).</li>
+    <li><strong>Sichtbar im WLAN:</strong> Solange es läuft, meldet sich das Baby-Gerät im lokalen Netzwerk als
+      „Babyphone“ mit seinem Handy-Modell, damit Eltern-Geräte es finden.</li>
+  </ul>
+  <p>Die Internet-Berechtigung nutzt die App nur für diese Verbindungen in deinem lokalen Netzwerk. Sie verwendet keine
+    STUN/TURN- oder anderen Internet-Server. Ins Internet geht es nur, wenn du auf den Link „Datenschutzerklärung“
+    tippst – dann öffnet dein Browser diese Seite.</p>
+
+  <h2>Was auf deinen Handys gespeichert wird</h2>
+  <ul>
+    <li><strong>Einstellungen</strong> (nur im privaten Speicher der App): die zuletzt gewählte Rolle (Baby- oder
+      Eltern-Gerät), die zuletzt eingegebene Adresse, das Baby-Gerät, mit dem das Eltern-Gerät verbunden ist (Adresse,
+      Port und Name – damit es sich wieder verbindet, wenn Android es beendet hat), Nur-Ton-Modus, Helligkeit, die
+      gewählte Kamera, die Einstellungen für das Piepen „niemand hört zu“ und ein Zeitstempel, mit dem die App prüft,
+      ob das Eltern-Gerät noch läuft.</li>
+    <li><strong>Diagnose-Protokoll</strong> (nur im privaten Speicher der App, höchstens etwa 1 MB, ältere Einträge werden
+      überschrieben): Verbindungsereignisse mit den lokalen IP-Adressen und Modellnamen verbundener Handys,
+      Statuswerte wie Akku und Temperatur, Warnungen, Alarme, Kamera- und Mikrofon-Ereignisse, jeweils mit Uhrzeit.
+      <strong>Es enthält nie Bild oder Ton.</strong> Es verlässt das Handy nur, wenn du auf „Protokoll teilen“ tippst:
+      Dann schickt das Teilen-Menü von Android eine Textdatei an die App oder Person, die du auswählst.</li>
+    <li><strong>Rückblick:</strong> Das Eltern-Gerät behält die letzten 60 Sekunden des empfangenen Bildes, damit du
+      zurückschauen kannst. Dieser Puffer liegt <strong>nur im Arbeitsspeicher</strong>, wird nie gespeichert und beim
+      Beenden des Eltern-Geräts gelöscht. Ton wird nie gepuffert. Die App hat keine Aufnahmefunktion und speichert
+      keine Fotos oder Videos.</li>
+  </ul>
+  <p>Die App nimmt ihre Daten von Android-Sicherungen und der Übertragung auf ein neues Gerät aus. Beim Deinstallieren
+    der App wird alles gelöscht.</p>
+
+  <h2>Berechtigungen</h2>
+  <ul>
+    <li><strong>Kamera</strong> und <strong>Mikrofon</strong> – nur am Baby-Gerät, um Bild und Ton an deine
+      Eltern-Geräte zu senden.</li>
+    <li><strong>Benachrichtigungen</strong> – für die laufende Benachrichtigung, solange ein Gerät läuft, für Warnungen
+      und den Alarm bei Verbindungsverlust.</li>
+    <li><strong>Vordergrunddienst (Kamera, Mikrofon, Medienwiedergabe)</strong> – damit das Baby-Gerät weiter sendet und
+      das Eltern-Gerät weiter abspielt, wenn der Bildschirm aus oder eine andere App offen ist.</li>
+    <li><strong>Netzwerkzugriff, Netzwerk- und WLAN-Status, WLAN-Multicast</strong> – um die Handys in deinem lokalen
+      Netzwerk zu verbinden, Baby-Geräte im WLAN zu finden und klare Fehler wie „nicht im WLAN“ zu zeigen.</li>
+    <li><strong>Gerät wach halten</strong> – damit die Verbindung bei ausgeschaltetem Bildschirm nicht abbricht.</li>
+    <li><strong>Audioeinstellungen ändern</strong> – für die Tonausgabe des Live-Tons (Lautsprecher) und damit der Alarm
+      hörbar ist.</li>
+    <li><strong>Vibration</strong> – für den Alarm am Eltern-Gerät.</li>
+  </ul>
+  <p>Die App greift nicht auf Kontakte, Standort, Fotos, Dateien oder Konten zu.</p>
+
+  <h2>Dritte</h2>
+  <p>Es gibt keine. Die App enthält keine Werbe-, Analyse-, Absturzmelde- oder Tracking-Bibliotheken. Für die
+    Verbindung zwischen deinen Handys nutzt sie die Open-Source-Bibliothek WebRTC; die läuft nur auf deinen Handys.</p>
+  <p>Beim Herunterladen der App verarbeitet Google Daten nach seiner eigenen Datenschutzerklärung
+    (<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>). Wir erhalten von Google Play
+    lediglich zusammengefasste, nicht personenbezogene Statistiken (z. B. Anzahl der Installationen) und – falls du
+    es schickst – dein Feedback als Tester.</p>
+
+  <h2>Kinder</h2>
+  <p>Die App ist für Eltern und andere Erwachsene gedacht. Sie überträgt Bild und Ton aus dem Raum, in dem das
+    Baby-Gerät steht, nur an deine eigenen Eltern-Geräte; wir erhalten davon nichts.</p>
+
+  <h2>Deine Rechte</h2>
+  <p>Da wir keine personenbezogenen Daten über dich erhalten oder speichern, können wir dir keine Daten bereitstellen,
+    berichtigen oder löschen – alles bleibt auf deinen Handys, und du löschst es durch Deinstallieren der App. Bei
+    Fragen erreichst du uns unter der oben genannten E-Mail-Adresse. Du hast das Recht, dich bei einer
+    Datenschutz-Aufsichtsbehörde zu beschweren.</p>
+
+  <h2>Hinweis</h2>
+  <p>Babycam Local ist kein Medizinprodukt. Es überwacht weder Atmung noch Vitalwerte und ersetzt nicht die Aufsicht
+    durch Erwachsene.</p>
+</section>
+
+</main>
+</body>
+</html>

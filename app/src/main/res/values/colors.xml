@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#FF2B3A67</color>
+    <!-- Window background before Compose draws (no white flash at night). -->
+    <color name="window_night">#FF0E1530</color>
+    <color name="window_day">#FFFBF8F1</color>
+</resources>
