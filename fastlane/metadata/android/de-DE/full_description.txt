@@ -5,14 +5,14 @@ Ohne Werbung, ohne Konto, für immer kostenlos. Sie funktioniert nur in deinem e
 SO FUNKTIONIERT ES
 • Beide Handys müssen im selben WLAN sein. Sie reden direkt miteinander – kein Konto, keine Cloud, keine Server dazwischen, keine Analyse.
 • Das Eltern-Gerät findet Baby-Geräte im WLAN von selbst, oder du tippst die Adresse ein, die das Baby-Gerät anzeigt.
-• Einmal per 4-stelligem Buchstaben-Code koppeln. Danach kann das Baby-Gerät am Ladekabel neben dem Bett bleiben, und das Eltern-Gerät startet und beendet das Zuschauen (Standby) – du musst das Baby-Gerät nicht mehr anfassen.
+• Einmal per 4-stelligem Buchstaben-Code koppeln. Danach bleibt das Baby-Gerät am Ladekabel, und das Eltern-Gerät startet und beendet das Zuschauen (Standby).
 • Bis zu vier Eltern-Geräte können gleichzeitig bei einem Baby-Gerät zuschauen.
 • Ein altes Handy aus der Schublade reicht als Baby-Gerät (ab Android 7).
 
 EHRLICHE ANZEIGE UND ALARM
 • „Ton kommt an“ mit Live-Pegel steht nur da, solange wirklich Ton ankommt und auf diesem Handy hörbar ist.
 • Fehlt der Ton 3 Sekunden, siehst du eine Warnung, nach 5 Sekunden wird die Verbindung neu aufgebaut, und nach 10 Sekunden ohne Ton gibt das Eltern-Gerät lauten Alarm mit Vibration – auch wenn die Medienlautstärke heruntergedreht ist.
-• Alarm gibt es auch, wenn das Mikrofon des Baby-Geräts nicht mehr aufnimmt (zum Beispiel bei einem Anruf auf diesem Handy) und wenn deine eigene Medienlautstärke auf 0 bleibt.
+• Alarm gibt es auch, wenn das Mikrofon des Baby-Geräts ausfällt (zum Beispiel bei einem Anruf) und wenn deine eigene Medienlautstärke auf 0 bleibt.
 • Ein altes Bild sieht nie live aus: „Bild ist X s alt“ mit rotem Rahmen.
 • Stoppen am Baby-Gerät fragt erst nach und sagt es dann den Eltern-Geräten – ein geplantes Ende löst keinen Alarm aus.
 
@@ -27,11 +27,10 @@ FÜR DIE NACHT
 • Kamera wechseln, zum Beispiel zur Weitwinkel-Kamera – am Baby-Gerät oder vom Eltern-Gerät aus.
 • Die Vorschau zum Einrichten am Baby-Gerät zeigt genau das gesendete Bild, damit du das Handy gut hinstellen kannst.
 • Akku, Ladezustand und Temperatur des Baby-Geräts siehst du am Eltern-Gerät, mit Warnung bei schwachem Akku oder wenn das Handy heiß wird.
-• Das Baby-Gerät zeigt, wie viele Eltern-Geräte verbunden sind, und kann leise piepen, wenn länger niemand zuhört.
 • Ein Diagnose-Protokoll (Verbindungsereignisse, nie Bild oder Ton) bleibt auf dem Handy, bis du es selbst teilst.
 
 BETA – BITTE LESEN
-Das ist eine frühe Testversion. Ein Eltern-Gerät bekommt Bild und Ton erst, nachdem du es einmal mit dem 4-stelligen Buchstaben-Code gekoppelt hast, den das Baby-Gerät anzeigt; das Baby-Gerät kann Kopplungen jederzeit entfernen. Bild und Ton sind verschlüsselt; nur der einfache Ton-Notkanal nicht. Nutze die App trotzdem nur in deinem eigenen WLAN zu Hause – nicht im Hotel, im Büro oder in öffentlichen Netzen. Beide Handys brauchen diese Version: ältere Versionen können sich nicht mehr verbinden.
+Das ist eine frühe Testversion. Ein Eltern-Gerät bekommt Bild und Ton erst, nachdem du es einmal mit dem 4-stelligen Buchstaben-Code gekoppelt hast, den das Baby-Gerät anzeigt. Bild und Ton sind verschlüsselt; nur der einfache Ton-Notkanal nicht. Nutze die App trotzdem nur in deinem eigenen WLAN zu Hause – nicht in Hotels oder öffentlichen Netzen. Beide Handys brauchen diese Version: ältere Versionen können sich nicht mehr verbinden.
 
 WICHTIG
 Babycam Local ist kein Medizinprodukt. Es überwacht weder Atmung noch Vitalwerte und ersetzt nicht die Aufsicht durch Erwachsene. WLAN und Handys können ausfallen; die App warnt dich, wenn sie das bemerkt – schau trotzdem regelmäßig nach deinem Baby.
