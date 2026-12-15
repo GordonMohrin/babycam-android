@@ -80,13 +80,13 @@ fun BabyPairingCard(pairing: BabyPairingState, onNewCode: () -> Unit, onRemoveAl
                 )
                 Text(stringResource(R.string.pair_baby_how), style = MaterialTheme.typography.bodyMedium)
             } else {
-                Text(stringResource(R.string.pair_baby_blocked), color = StatusBad, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.pair_baby_blocked), color = statusText(StatusBad), fontWeight = FontWeight.Bold)
             }
             if (pairing.wrongAttempts > 0 && !pairing.blocked) {
-                Text(stringResource(R.string.pair_baby_wrong, pairing.wrongAttempts), color = StatusWarn, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.pair_baby_wrong, pairing.wrongAttempts), color = statusText(StatusWarn), style = MaterialTheme.typography.bodySmall)
             }
             pairing.justPaired?.let {
-                Text(stringResource(R.string.pair_baby_just_paired, it), color = StatusGood, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.pair_baby_just_paired, it), color = statusText(StatusGood), fontWeight = FontWeight.Bold)
             }
             if (pairing.parents.isEmpty()) {
                 Text(stringResource(R.string.pair_baby_none), style = MaterialTheme.typography.bodySmall)
@@ -148,9 +148,9 @@ fun ParentPairingContent(state: ParentState, onCode: (String) -> Unit, onStop: (
         Text(stringResource(R.string.pair_parent_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         state.pairingUnit?.let { Text(stringResource(R.string.parent_unit, it), style = MaterialTheme.typography.bodyMedium) }
         val (msg, color) = when (state.pairing) {
-            PairingPrompt.WRONG_CODE -> stringResource(R.string.pair_parent_wrong) to StatusBad
-            PairingPrompt.BLOCKED -> stringResource(R.string.pair_parent_blocked) to StatusBad
-            PairingPrompt.NOT_VERIFIED -> stringResource(R.string.pair_parent_not_verified) to StatusBad
+            PairingPrompt.WRONG_CODE -> stringResource(R.string.pair_parent_wrong) to statusText(StatusBad)
+            PairingPrompt.BLOCKED -> stringResource(R.string.pair_parent_blocked) to statusText(StatusBad)
+            PairingPrompt.NOT_VERIFIED -> stringResource(R.string.pair_parent_not_verified) to statusText(StatusBad)
             else -> stringResource(R.string.pair_parent_how) to Color.Unspecified
         }
         Text(msg, color = color, fontWeight = if (color == Color.Unspecified) FontWeight.Normal else FontWeight.Bold)
@@ -190,7 +190,7 @@ fun ParentStandbyCard(state: ParentState, onStart: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (state.connectedForMs < 0) {
-                Text(stringResource(R.string.standby_parent_unreachable), color = StatusWarn, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.standby_parent_unreachable), color = statusText(StatusWarn), style = MaterialTheme.typography.bodySmall)
             }
             Button(
                 onClick = onStart,

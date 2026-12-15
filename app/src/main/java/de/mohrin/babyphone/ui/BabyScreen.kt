@@ -107,10 +107,10 @@ fun BabyScreen(
             if (!state.running) {
                 Text(stringResource(R.string.baby_off), style = MaterialTheme.typography.titleMedium)
                 if (permissionProblem) {
-                    Text(stringResource(R.string.permissions_needed), color = StatusBad)
+                    Text(stringResource(R.string.permissions_needed), color = statusText(StatusBad))
                     OutlinedButton(onClick = onOpenSettings) { Text(stringResource(R.string.open_settings)) }
                 }
-                state.error?.let { Text(stringResource(R.string.error_text, it), color = StatusBad) }
+                state.error?.let { Text(stringResource(R.string.error_text, it), color = statusText(StatusBad)) }
                 Button(onClick = { onStart(false) }, modifier = Modifier.fillMaxWidth().height(64.dp)) {
                     Text(stringResource(R.string.baby_start))
                 }
@@ -136,11 +136,11 @@ fun BabyScreen(
                 }
             }
             if (state.parentsFallback > 0) {
-                Text(stringResource(R.string.baby_fallback, state.parentsFallback), color = StatusWarn, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.baby_fallback, state.parentsFallback), color = statusText(StatusWarn), fontWeight = FontWeight.Bold)
             }
-            state.error?.let { Text(stringResource(R.string.error_text, it), color = StatusBad) }
-            if (state.synthetic) Text(stringResource(R.string.baby_synthetic), color = StatusWarn)
-            if (state.silentHints) Text(stringResource(R.string.baby_silent_hints), color = StatusWarn)
+            state.error?.let { Text(stringResource(R.string.error_text, it), color = statusText(StatusBad)) }
+            if (state.synthetic) Text(stringResource(R.string.baby_synthetic), color = statusText(StatusWarn))
+            if (state.silentHints) Text(stringResource(R.string.baby_silent_hints), color = statusText(StatusWarn))
 
             // 2. Is the phone safe to leave: charging, screen may go off.
             if (state.battery.percent >= 0) {
@@ -148,7 +148,7 @@ fun BabyScreen(
                 Text(
                     stringResource(R.string.baby_battery_line, state.battery.percent, charging),
                     style = MaterialTheme.typography.titleSmall,
-                    color = if (!state.battery.charging) StatusWarn else Color.Unspecified,
+                    color = if (!state.battery.charging) statusText(StatusWarn) else Color.Unspecified,
                 )
             }
             Text(stringResource(R.string.baby_screen_off_hint), style = MaterialTheme.typography.bodyMedium)
@@ -169,7 +169,7 @@ fun BabyScreen(
             Text(stringResource(R.string.section_connection), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.baby_address), style = MaterialTheme.typography.bodyMedium)
             if (state.addresses.isEmpty()) {
-                Text(stringResource(R.string.baby_no_address), color = StatusBad)
+                Text(stringResource(R.string.baby_no_address), color = statusText(StatusBad))
             } else {
                 state.addresses.forEach {
                     Text("$it:${state.port}", style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Monospace)
@@ -177,14 +177,14 @@ fun BabyScreen(
             }
             state.nsdName?.let { Text(stringResource(R.string.baby_network_name, it)) }
             state.nsdError?.takeIf { state.nsdName == null }?.let {
-                Text(stringResource(R.string.baby_nsd_error, it), color = StatusWarn)
+                Text(stringResource(R.string.baby_nsd_error, it), color = statusText(StatusWarn))
             }
             if (!state.listening) Text(stringResource(R.string.baby_starting))
 
             Text(stringResource(R.string.baby_source, state.camera, state.audioSource), style = MaterialTheme.typography.bodySmall)
             when (state.cameraHealth) {
                 DeviceHealth.OFF -> Text(stringResource(R.string.baby_camera_off), style = MaterialTheme.typography.bodySmall)
-                DeviceHealth.FAILED -> Text(stringResource(R.string.baby_camera_failed), color = StatusWarn)
+                DeviceHealth.FAILED -> Text(stringResource(R.string.baby_camera_failed), color = statusText(StatusWarn))
                 else -> Unit
             }
             state.light?.let { light ->
@@ -195,7 +195,7 @@ fun BabyScreen(
                     state.lightSetBy?.let { stringResource(R.string.baby_brightness_by, text, it) }
                         ?: stringResource(R.string.baby_brightness, text),
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (light.lowLight) StatusWarn else Color.Unspecified,
+                    color = if (light.lowLight) statusText(StatusWarn) else Color.Unspecified,
                 )
             }
 
@@ -226,7 +226,7 @@ private fun ListenersCard(state: BabyState) {
         return
     }
     if (state.parentsConnected == 0) {
-        Text(stringResource(R.string.baby_nobody), style = MaterialTheme.typography.titleLarge, color = StatusWarn, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.baby_nobody), style = MaterialTheme.typography.titleLarge, color = statusText(StatusWarn), fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.baby_waiting))
         return
     }

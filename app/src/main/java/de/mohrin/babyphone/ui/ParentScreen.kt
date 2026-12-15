@@ -429,7 +429,7 @@ private fun InfoPanel(
                     Text(
                         stringResource(R.string.audio_only_unsupported),
                         style = MaterialTheme.typography.bodySmall,
-                        color = StatusWarn,
+                        color = statusText(StatusWarn),
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -567,7 +567,7 @@ private fun BrightnessControl(state: ParentState, onChange: (Int) -> Unit) {
         Text(
             brightnessText(summary),
             style = MaterialTheme.typography.bodySmall,
-            color = if (summary.lowLight || summary.cameraAtLimit) StatusWarn else Color.Unspecified,
+            color = if (summary.lowLight || summary.cameraAtLimit) statusText(StatusWarn) else Color.Unspecified,
         )
         Text(stringResource(R.string.brightness_desc), style = MaterialTheme.typography.bodySmall)
     }
@@ -617,7 +617,7 @@ private fun BabyStatusLine(state: ParentState) {
     Text(
         parts.joinToString(" · "),
         style = MaterialTheme.typography.bodyMedium,
-        color = if (low) StatusBad else if (!st.charging) StatusWarn else Color.Unspecified,
+        color = if (low) StatusBad else if (!st.charging) statusText(StatusWarn) else Color.Unspecified,
         fontWeight = if (low) FontWeight.Bold else FontWeight.Normal,
     )
 }
@@ -703,7 +703,7 @@ private fun StatusCard(state: ParentState) {
                     if (emergency) stringResource(R.string.status_emergency)
                     else stringResource(ParentTexts.statusTitle(state.level, state.cause, state.silenceMs)),
                     style = MaterialTheme.typography.titleLarge,
-                    color = color,
+                    color = statusText(color),
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -763,7 +763,7 @@ private fun LevelMeter(level: Double) {
         LinearProgressIndicator(
             progress = { levelMeterFraction(level) },
             modifier = Modifier.fillMaxWidth().height(10.dp),
-            color = StatusGood,
+            color = statusText(StatusGood),
             drawStopIndicator = {},
         )
     }
@@ -804,7 +804,7 @@ private fun AppVolumeControl(state: ParentState, onChange: (Int) -> Unit) {
             Text(
                 stringResource(R.string.app_volume_low),
                 style = MaterialTheme.typography.bodySmall,
-                color = StatusWarn,
+                color = statusText(StatusWarn),
                 fontWeight = FontWeight.Bold,
             )
         }
@@ -988,8 +988,8 @@ private fun PickUnitContent(
     LaunchedEffect(Unit) { de.mohrin.babyphone.pairing.ParentPairing.refresh(context) }
     val paired by de.mohrin.babyphone.pairing.ParentPairing.paired.collectAsStateWithLifecycle()
 
-    state.errorKind?.let { Text(stringResource(ParentTexts.errorText(it), state.host), color = StatusBad, fontWeight = FontWeight.Bold) }
-    state.lastError?.let { Text(stringResource(R.string.error_text, it), color = StatusBad, style = MaterialTheme.typography.bodySmall) }
+    state.errorKind?.let { Text(stringResource(ParentTexts.errorText(it), state.host), color = statusText(StatusBad), fontWeight = FontWeight.Bold) }
+    state.lastError?.let { Text(stringResource(R.string.error_text, it), color = statusText(StatusBad), style = MaterialTheme.typography.bodySmall) }
 
     Text(stringResource(R.string.parent_discovered), style = MaterialTheme.typography.titleMedium)
     if (units.isEmpty()) Text(stringResource(R.string.parent_searching))
@@ -1003,10 +1003,10 @@ private fun PickUnitContent(
                 Text(u.serviceName, style = MaterialTheme.typography.titleMedium)
                 Text("${u.host}:${u.port}", style = MaterialTheme.typography.bodyMedium)
                 if (u.id != null && u.id in paired) {
-                    Text(stringResource(R.string.pair_unit_paired), color = StatusGood, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.pair_unit_paired), color = statusText(StatusGood), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
                 }
                 if (u.proto != null && u.proto != Protocol.VERSION) {
-                    Text(stringResource(R.string.pair_unit_old_version), color = StatusWarn, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.pair_unit_old_version), color = statusText(StatusWarn), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
