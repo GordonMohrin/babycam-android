@@ -74,7 +74,7 @@ internal fun CameraFailureText(cams: BabyCameras) {
         Protocol.CAMERA_FAIL_MISSING -> stringResource(R.string.camera_missing, current)
         else -> stringResource(R.string.camera_failed, labelOf(cams, failed, words, failed), current)
     }
-    Text(text, color = StatusWarn, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+    Text(text, color = statusText(StatusWarn), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
 }
 
 /** Baby screen: which camera films, and chips to choose another one (persisted on this phone). */
