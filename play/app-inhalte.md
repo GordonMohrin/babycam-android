@@ -212,11 +212,8 @@ aufgeteilt.*
 
 *Regeln aus der Metadaten-Richtlinie, eingehalten: Name ohne „free“, „no ads“, „best“, Emojis, Großbuchstaben-
 Text; Kurzbeschreibung ohne Preis-/Werbeaussagen („free“, „#1“); der Claim steht nur in der langen Beschreibung (dort
-erlaubt, solange er stimmt). ⏳ **Offener Punkt am Claim:** Das Repo ist noch nicht öffentlich, deshalb heißt
-es in der Beta „Forever free, no ads. Open source soon: the source code will be published before the public
-release.“ (DE: „Für immer kostenlos, ohne Werbung. Bald Open Source: …“). Sobald das Repo öffentlich ist,
-wieder auf Gordons Fassung „Forever free, no ads, open source.“ / „Für immer kostenlos, ohne Werbung, Open
-Source.“ zurückstellen. Keine Vergleiche mit anderen Apps,
+erlaubt, solange er stimmt). ✅ **Claim:** Das Repo ist seit 15.12.2026 öffentlich (GPL-3.0), die lange Beschreibung verlinkt es:
+„Open source (GPL-3.0): https://github.com/GordonMohrin/babycam-android“. Keine Vergleiche mit anderen Apps,
 keine Testimonials. In Grafiken ebenfalls kein „free“/„no ads“ und keine Ranglisten.*
 
 ## Hinweis für Tester (geschlossener Test)
