@@ -172,6 +172,12 @@
     <string name="baby_stop_confirm_text">The parent units stop monitoring too, without alarm. Nobody will hear or see the baby until you start both units again.</string>
     <string name="baby_stop_confirm_yes">Stop monitoring</string>
     <string name="baby_stop_confirm_no">Keep monitoring</string>
+    <string name="parent_stop_confirm_title">Stop monitoring?</string>
+    <string name="parent_stop_confirm_text">You will no longer hear or see the baby, and there is no alarm.</string>
+    <string name="parent_stop_confirm_yes">Stop monitoring</string>
+    <string name="section_sound_picture">Sound &amp; picture</string>
+    <string name="section_technical">Technical details</string>
+    <string name="section_connection">Connection</string>
     <!-- Look-back: the last minute of the picture, in memory only -->
     <string name="lookback_back">−10 s</string>
     <string name="lookback_live">Live</string>

@@ -123,10 +123,8 @@ fun BabyScreen(
                 return@Column
             }
 
-            BabyStandbyCard(state, onMonitor)
+            // 1. Who listens now: the one thing to see from across the room.
             ListenersCard(state)
-            BabyPairingCard(pairing, onNewCode, onRemovePairings)
-
             if (state.audioFailed) {
                 Card(colors = CardDefaults.cardColors(containerColor = StatusBad, contentColor = Color.White)) {
                     Text(
@@ -140,15 +138,36 @@ fun BabyScreen(
             if (state.parentsFallback > 0) {
                 Text(stringResource(R.string.baby_fallback, state.parentsFallback), color = StatusWarn, fontWeight = FontWeight.Bold)
             }
+            state.error?.let { Text(stringResource(R.string.error_text, it), color = StatusBad) }
+            if (state.synthetic) Text(stringResource(R.string.baby_synthetic), color = StatusWarn)
+            if (state.silentHints) Text(stringResource(R.string.baby_silent_hints), color = StatusWarn)
 
-            // Setting up: what the camera sees, and which camera it is.
+            // 2. Is the phone safe to leave: charging, screen may go off.
+            if (state.battery.percent >= 0) {
+                val charging = stringResource(if (state.battery.charging) R.string.baby_status_charging else R.string.baby_status_not_charging)
+                Text(
+                    stringResource(R.string.baby_battery_line, state.battery.percent, charging),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = if (!state.battery.charging) StatusWarn else Color.Unspecified,
+                )
+            }
+            Text(stringResource(R.string.baby_screen_off_hint), style = MaterialTheme.typography.bodyMedium)
+
+            // 3. Monitoring / standby.
+            BabyStandbyCard(state, onMonitor)
+
+            // 4. Setting up: what the camera sees, and which camera it is.
             if (state.monitoring) {
                 BabyPreviewCard(state)
                 BabyCameraCard(state, onSelectCamera)
             }
 
+            // 5. A new parent unit: the code (used rarely, after the setup).
+            BabyPairingCard(pairing, onNewCode, onRemovePairings)
 
-            Text(stringResource(R.string.baby_address), style = MaterialTheme.typography.titleMedium)
+            // 6. How parent units find this phone, and what the phone uses.
+            Text(stringResource(R.string.section_connection), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.baby_address), style = MaterialTheme.typography.bodyMedium)
             if (state.addresses.isEmpty()) {
                 Text(stringResource(R.string.baby_no_address), color = StatusBad)
             } else {
@@ -179,19 +198,8 @@ fun BabyScreen(
                     color = if (light.lowLight) StatusWarn else Color.Unspecified,
                 )
             }
-            if (state.battery.percent >= 0) {
-                val charging = stringResource(if (state.battery.charging) R.string.baby_status_charging else R.string.baby_status_not_charging)
-                Text(
-                    stringResource(R.string.baby_battery_line, state.battery.percent, charging),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (!state.battery.charging) StatusWarn else Color.Unspecified,
-                )
-            }
-            if (state.synthetic) Text(stringResource(R.string.baby_synthetic), color = StatusWarn)
-            if (state.silentHints) Text(stringResource(R.string.baby_silent_hints), color = StatusWarn)
-            state.error?.let { Text(stringResource(R.string.error_text, it), color = StatusBad) }
-            Text(stringResource(R.string.baby_screen_off_hint), style = MaterialTheme.typography.bodyMedium)
 
+            // 7. The "nobody listens" hint, then Stop last and apart.
             NobodySettings(state, onBeepChange, onMinutesChange)
 
             Button(
