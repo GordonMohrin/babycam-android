@@ -170,6 +170,12 @@
     <string name="baby_stop_confirm_text">Die Eltern-Geräte beenden die Überwachung dann auch, ohne Alarm. Niemand hört oder sieht das Baby, bis du beide Geräte neu startest.</string>
     <string name="baby_stop_confirm_yes">Überwachung beenden</string>
     <string name="baby_stop_confirm_no">Weiter überwachen</string>
+    <string name="parent_stop_confirm_title">Überwachung beenden?</string>
+    <string name="parent_stop_confirm_text">Du hörst und siehst das Baby dann nicht mehr, und es gibt keinen Alarm.</string>
+    <string name="parent_stop_confirm_yes">Überwachung beenden</string>
+    <string name="section_sound_picture">Ton &amp; Bild</string>
+    <string name="section_technical">Technik &amp; Diagnose</string>
+    <string name="section_connection">Verbindung</string>
     <!-- Rückblick: die letzte Minute des Bildes, nur im Speicher -->
     <string name="lookback_back">−10 s</string>
     <string name="lookback_live">Live</string>

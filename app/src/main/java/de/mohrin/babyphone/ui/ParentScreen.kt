@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -392,6 +393,11 @@ private fun StatusStrip(state: ParentState) {
     }
 }
 
+/**
+ * Everything below the picture, in groups (docs/UX.md): first what needs attention (status, warnings),
+ * then what is changed at night (sound & picture, motion alert), then the baby unit, then the
+ * rarely used (technical details, collapsed) and, last and apart, Stop (with confirmation).
+ */
 @Composable
 private fun InfoPanel(
     state: ParentState,
@@ -401,48 +407,129 @@ private fun InfoPanel(
     motion: MotionUiState,
     motionActions: MotionActions,
 ) {
+    // 1. Attention: right under the status, never buried between settings.
     if (withStatus) StatusCard(state)
     BabyWarnings(state)
     VolumeWarnings(state)
-    AppVolumeControl(state) { service?.setAppVolume(it) }
-    Text(
-        stringResource(R.string.parent_unit, state.unitName.ifBlank { "${state.host}:${state.port}" }),
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    BabyStatusLine(state)
-    if (!(state.audioOnly && state.babyVideoControl != false)) {
-        ParentCameraControl(state, actions.onCameraSwitch)
-        BrightnessControl(state, actions.onBrightnessChange)
-    }
-    // Also while the picture is off (it says "paused – picture switched off" and can be switched off).
-    MotionControl(motion, service, motionActions.onChooseArea, motionActions.onNightView)
-
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).padding(end = 8.dp)) {
-            Text(stringResource(R.string.audio_only), style = MaterialTheme.typography.titleSmall)
-            Text(stringResource(R.string.audio_only_desc), style = MaterialTheme.typography.bodySmall)
-            if (state.audioOnly && state.babyVideoControl == false) {
-                Text(
-                    stringResource(R.string.audio_only_unsupported),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = StatusWarn,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        }
-        Switch(checked = state.audioOnly, onCheckedChange = actions.onAudioOnlyChange)
-    }
-    ParentStandbyButton(state) { actions.onMonitor(false) }
-    DiagnosticsRow(state)
     state.lastError?.takeIf { state.level != SupervisionLevel.OK }?.let {
         Text(stringResource(R.string.error_text, it), style = MaterialTheme.typography.bodySmall)
     }
+    val pictureControls = !(state.audioOnly && state.babyVideoControl != false)
+
+    // 2. What I hear and see: used every night.
+    SectionCard(stringResource(R.string.section_sound_picture)) {
+        AppVolumeControl(state) { service?.setAppVolume(it) }
+        if (pictureControls) BrightnessControl(state, actions.onBrightnessChange)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(stringResource(R.string.audio_only), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.audio_only_desc), style = MaterialTheme.typography.bodySmall)
+                if (state.audioOnly && state.babyVideoControl == false) {
+                    Text(
+                        stringResource(R.string.audio_only_unsupported),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = StatusWarn,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            Switch(checked = state.audioOnly, onCheckedChange = actions.onAudioOnlyChange)
+        }
+    }
+
+    // 3. Motion alert with its night view (also while the picture is off: it says "paused").
+    SectionCard(null) {
+        MotionControl(motion, service, motionActions.onChooseArea, motionActions.onNightView)
+    }
+
+    // 4. The baby unit: which one, its battery, its camera, standby.
+    SectionCard(stringResource(R.string.role_baby)) {
+        Text(
+            stringResource(R.string.parent_unit, state.unitName.ifBlank { "${state.host}:${state.port}" }),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        BabyStatusLine(state)
+        if (pictureControls) ParentCameraControl(state, actions.onCameraSwitch)
+        ParentStandbyButton(state) { actions.onMonitor(false) }
+    }
+
+    // 5. Rarely needed, collapsed.
+    TechnicalSection(state, actions.onDiagnostics)
+
+    // 6. Last and apart from everything else; asks before it ends the monitoring.
+    StopButton(actions.onStop)
+}
+
+/** A titled group of controls (title null: the group brings its own heading). */
+@Composable
+private fun SectionCard(title: String?, content: @Composable ColumnScope.() -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (title != null) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+            content()
+        }
+    }
+}
+
+/** Picture and connection numbers and the diagnostics screen: collapsed until asked for. */
+@Composable
+private fun TechnicalSection(state: ParentState, onDiagnostics: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth()) {
+            Row(
+                Modifier.fillMaxWidth().clickable { open = !open }.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.section_technical),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(if (open) "\u25B4" else "\u25BE", style = MaterialTheme.typography.titleMedium)
+            }
+            if (open) {
+                Column(
+                    Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    DiagnosticsRow(state)
+                    OutlinedButton(onClick = onDiagnostics) { Text(stringResource(R.string.diagnostics)) }
+                }
+            }
+        }
+    }
+}
+
+/** Ends the monitoring: never a single tap (a pocket, a sleepy tap at night), it asks first. */
+@Composable
+private fun StopButton(onStop: () -> Unit) {
+    var confirm by rememberSaveable { mutableStateOf(false) }
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text(stringResource(R.string.parent_stop_confirm_title)) },
+            text = { Text(stringResource(R.string.parent_stop_confirm_text)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        confirm = false
+                        onStop()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = StatusBad, contentColor = Color.White),
+                ) { Text(stringResource(R.string.parent_stop_confirm_yes)) }
+            },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.baby_stop_confirm_no)) } },
+        )
+    }
     Button(
-        onClick = actions.onStop,
+        onClick = { confirm = true },
         modifier = Modifier.fillMaxWidth().height(52.dp),
         colors = ButtonDefaults.buttonColors(containerColor = StatusBad, contentColor = Color.White),
     ) { Text(stringResource(R.string.stop)) }
-    OutlinedButton(onClick = actions.onDiagnostics) { Text(stringResource(R.string.diagnostics)) }
 }
 
 /**
