@@ -1,6 +1,6 @@
 Babycam Local turns two Android phones into a video baby monitor. One phone stays next to your baby (the baby unit), the other one stays with you (the parent unit) and shows the picture and plays the sound through its loudspeaker – also with the screen off.
 
-No ads, no accounts, forever free. It works only on your own Wi-Fi – today and in the future. Open source soon: the source code will be published before the public release.
+No ads, no accounts, forever free. It works only on your own Wi-Fi – today and in the future. Open source (GPL-3.0): https://github.com/GordonMohrin/babycam-android
 
 HOW IT WORKS
 • Both phones must be on the same Wi-Fi. They talk to each other directly – no account, no cloud, no servers in between, no analytics.

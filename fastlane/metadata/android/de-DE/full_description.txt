@@ -1,6 +1,6 @@
 Babycam Local macht aus zwei Android-Handys ein Video-Babyphone. Ein Handy bleibt neben deinem Baby (das Baby-Gerät), das andere bleibt bei dir (das Eltern-Gerät): Es zeigt das Bild und spielt den Ton über den Lautsprecher – auch bei ausgeschaltetem Bildschirm.
 
-Ohne Werbung, ohne Konto, für immer kostenlos. Sie funktioniert nur in deinem eigenen WLAN – heute und in Zukunft. Bald Open Source: Der Quellcode wird vor der öffentlichen Version veröffentlicht.
+Ohne Werbung, ohne Konto, für immer kostenlos. Sie funktioniert nur in deinem eigenen WLAN – heute und in Zukunft. Open Source (GPL-3.0): https://github.com/GordonMohrin/babycam-android
 
 SO FUNKTIONIERT ES
 • Beide Handys müssen im selben WLAN sein. Sie reden direkt miteinander – kein Konto, keine Cloud, keine Server dazwischen, keine Analyse.
