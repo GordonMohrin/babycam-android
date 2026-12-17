@@ -1,0 +1,1 @@
+Dark screen: on the baby unit the screen can go black and dim while the camera and microphone keep running (press and hold to leave). New hint about battery optimisation, with a button to the system settings, in case the phone stops monitoring in the background.

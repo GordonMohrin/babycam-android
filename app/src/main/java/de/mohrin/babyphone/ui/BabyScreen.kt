@@ -94,6 +94,12 @@ fun BabyScreen(
             },
         )
     }
+    // Dark screen: black cover; camera, microphone and service run on. Leaves when monitoring ends.
+    var darkScreen by rememberSaveable { mutableStateOf(false) }
+    if (darkScreen && state.running) {
+        DarkScreen(onLeave = { darkScreen = false })
+        return
+    }
     Surface(Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -118,6 +124,7 @@ fun BabyScreen(
                     Text(stringResource(R.string.baby_start_standby))
                 }
                 Text(stringResource(R.string.baby_start_standby_desc), style = MaterialTheme.typography.bodySmall)
+                BatteryOptimisationCard()
                 OutlinedButton(onClick = onDiagnostics) { Text(stringResource(R.string.diagnostics)) }
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
                 return@Column
@@ -152,6 +159,11 @@ fun BabyScreen(
                 )
             }
             Text(stringResource(R.string.baby_screen_off_hint), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = { darkScreen = true }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.dark_screen_button))
+            }
+            Text(stringResource(R.string.dark_screen_desc), style = MaterialTheme.typography.bodySmall)
+            BatteryOptimisationCard()
 
             // 3. Monitoring / standby.
             BabyStandbyCard(state, onMonitor)

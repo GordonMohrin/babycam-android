@@ -341,4 +341,11 @@
     <string name="pair_forget">Gekoppelte Baby-Geräte vergessen</string>
     <string name="pair_forget_title">Alle gekoppelten Baby-Geräte vergessen?</string>
     <string name="pair_forget_text">Zum erneuten Verbinden brauchst du den Code, der am Baby-Gerät steht.</string>
+
+    <string name="dark_screen_button">Dunkler Bildschirm</string>
+    <string name="dark_screen_desc">Schaltet den Bildschirm schwarz und dunkel. Kamera und Mikrofon laufen weiter. Zum Beenden den Bildschirm lange drücken.</string>
+    <string name="dark_screen_hint">Zum Beenden lange drücken</string>
+    <string name="battery_opt_title">Überwachung am Laufen halten</string>
+    <string name="battery_opt_text">Manche Handys beenden Hintergrund-Apps, um Akku zu sparen. Wenn dieses Handy die Überwachung manchmal beendet, öffne die Akku-Einstellungen und stelle Babycam Local auf „Unbeschränkt“ oder schalte die Optimierung dafür aus.</string>
+    <string name="battery_opt_button">Akku-Einstellungen öffnen</string>
 </resources>

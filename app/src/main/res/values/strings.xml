@@ -343,4 +343,11 @@
     <string name="pair_forget">Forget paired baby units</string>
     <string name="pair_forget_title">Forget all paired baby units?</string>
     <string name="pair_forget_text">To connect again you need the code shown on the baby unit.</string>
+
+    <string name="dark_screen_button">Dark screen</string>
+    <string name="dark_screen_desc">Turns the screen black and dim. The camera and microphone keep running. Press and hold the screen to leave.</string>
+    <string name="dark_screen_hint">Press and hold to leave the dark screen</string>
+    <string name="battery_opt_title">Keep the monitor running</string>
+    <string name="battery_opt_text">Some phones end background apps to save battery. If this phone sometimes stops monitoring, open the battery settings and set Babycam Local to \"Unrestricted\" or turn off its optimisation.</string>
+    <string name="battery_opt_button">Open battery settings</string>
 </resources>
